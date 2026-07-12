@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoStore Finder</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS for maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="white"/>
+                    </svg>
+                </div>
+                <span class="logo-text">GeoStore Finder</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: Landing Page -->
+    <section class="page" id="landingPage">
+        <div class="landing-content">
+            <!-- Badge -->
+            <div class="badge">
+                <span class="badge-icon">✨</span>
+                <span class="badge-text">Geo-Marketing Powered</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="hero-title">
+                GEO Store<br>
+                <span class="highlight">Finder</span>
+            </h1>
+
+            <!-- Action Button -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="useCurrentLocation">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L12 6M12 18L12 22M2 12L6 12M18 12L22 12M4.93 4.93L7.76 7.76M16.24 16.24L19.07 19.07M4.93 19.07L7.76 16.24M16.24 7.76L19.07 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Use Current Location
+                </button>
+            </div>
+
+            <!-- Popular Areas -->
+            <div class="popular-areas">
+                <p class="areas-label">Or select a popular area:</p>
+                <div class="areas-tags">
+                    <span class="area-tag" data-lat="12.9352" data-lng="77.6245">RR Nagar</span>
+                    <span class="area-tag" data-lat="12.9279" data-lng="77.6271">Koramangala</span>
+                    <span class="area-tag" data-lat="12.9719" data-lng="77.6412">Indiranagar</span>
+                    <span class="area-tag" data-lat="12.9698" data-lng="77.7500">Whitefield</span>
+                    <span class="area-tag" data-lat="12.9299" data-lng="77.5828">Jayanagar</span>
+                    <span class="area-tag" data-lat="12.9747" data-lng="77.6094">MG Road</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: App Page (Map & Search) -->
+    <section class="page hidden" id="appPage">
+        <!-- Search Panel -->
+        <div class="search-panel">
+            <div class="location-bar">
+                <button id="changeLocationBtn" class="btn-change-location">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/>
+                    </svg>
+                    Change Location
+                </button>
+                <span id="currentLocationText" class="current-location"></span>
+            </div>
+            
+            <div class="product-search-box">
+                <input 
+                    type="text" 
+                    id="productInput" 
+                    placeholder="Search for products (e.g., Laptop, Shoes, Milk)" 
+                    class="search-input"
+                    list="productSuggestions"
+                >
+                <datalist id="productSuggestions"></datalist>
+                <button id="searchBtn" class="btn-search">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z" fill="currentColor"/>
+                    </svg>
+                    Search
+                </button>
+            </div>
+            
+            <!-- Product Categories Quick Reference -->
+            <div class="categories-list">
+                <p class="categories-title">Popular Searches:</p>
+                <div class="categories-items">
+                    <span class="category-badge electronics" data-product="Laptop">Laptop</span>
+                    <span class="category-badge clothing" data-product="Shirt">Shirt</span>
+                    <span class="category-badge footwear" data-product="Shoes">Shoes</span>
+                    <span class="category-badge books" data-product="Book">Book</span>
+                    <span class="category-badge pharmacy" data-product="Medicine">Medicine</span>
+                    <span class="category-badge furniture" data-product="Chair">Chair</span>
+                    <span class="category-badge grocery" data-product="Milk">Milk</span>
+                    <span class="category-badge snacks" data-product="Chocolate">Chocolate</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Container -->
+        <div class="results-container">
+            <!-- Map Container -->
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+            
+            <!-- Store List -->
+            <div class="stores-panel">
+                <div class="panel-header">
+                    <h2>Available Stores</h2>
+                    <span id="storeCount" class="badge-count">0 stores</span>
+                </div>
+                
+                <div id="loadingIndicator" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Finding nearby stores...</p>
+                </div>
+                
+                <div id="storesList" class="stores-list">
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <p>Enter a product and click Search to find stores near you</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Details Modal -->
+    <div id="storeModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalStoreName">Store Name</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="store-info">
+                    <p><strong>Address:</strong> <span id="modalStoreAddress"></span></p>
+                    <p><strong>Contact:</strong> <span id="modalStoreContact"></span></p>
+                    <p><strong>Distance:</strong> <span id="modalStoreDistance"></span></p>
+                </div>
+                
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Finding your location...</p>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
